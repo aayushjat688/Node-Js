@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page</title>
+</head>
+<body style="text-align: center;">
+  <h1>HomePage</h1>
+  <h2>Url Shortner</h2>  
+  <% if (locals.id) {
+    <p>
+      URL Genereate: http://localhost:3000/url/%=
+      <% id %>
+      </p>
+  } %>
+   
+  <form method="POST" action="/url">
+    <label>Enter Your Original Url</label>
+    <input 
+    type="text"
+    name="url"
+    placeholder="https://example.com"/>
+    <button type="submit">Genereate</button>
+  </form>
+
+</body>
+</html>

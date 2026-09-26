@@ -1,7 +1,26 @@
 // fs = FileSystem
+const os = require(os.cpus().length);
+console.log(os);
 const fs = require('fs');
-const os = require('os')
-console.log(os.cpus().length);
+fs.writeFileSync('./test.txt' ,"hey there");
+
+fs.appendFileSync('./test.txt' , 'my name is aayush')
+const log = fs.readFileSync('./test.txt' , 'utf-8')
+console.log(log);
+//sync always returen blocking
+//async not return it require callback fun non blocking
+// const log2 = fs.readFileSync('./contact.txt' , 'utf-8')
+// console.log(log2);
+fs.readFile('./contact.txt' , 'utf-8' , (err , result)=>{
+  if(err){
+    console.log("Erroe" ,err);
+  }
+  else{
+    console.log(result);
+  }
+})
+// const os = require('os')
+// console.log(os.cpus().length);
 // syncronous = blocking
 // fs.writeFileSync('./test.txt','Hello there');
 // // async = non blocking
@@ -55,3 +74,5 @@ console.log(os.cpus().length);
 
 // console.log(fs.statSync("./test.txt").isFile());
 // fs.mkdirSync('my-docs/a/b' , {recursive : true})
+
+

@@ -1,8 +1,4 @@
-const math = require('crypto')
-// const {add , sub} = require('./math');
-// console.log("math value ->" , math.add(2,3));
-// console.log("math value ->" , math.sub(2,3));
-//  console.log("math value ->" , add(2,3));
-console.log(math);
-
-// console.log(window);
+const math  = require('./math')
+console.log(math.add(5,4));
+console.log(math.sub(5,4));
+console.log(math.multiply(5,4));

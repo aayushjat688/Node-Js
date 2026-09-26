@@ -1,39 +1,47 @@
+// const express = require('express');
 // const http = require('http');
-// const fs = require('fs');
 
-// const myServer = http.createServer((req , res)=>{
-//   // console.log("New Req Rec.");
-//   const log = `${Date.now()}: ${req.url} New Req Recieved\n`;
-//   fs.appendFile('log.txt' , log , (err , data)=>{
-//     switch(req.url){
-//       case '/' : res.end('HomePage')
-//       break;
-//       case '/about' : res.end('I am aayush jat')
-//       break;
-//       default : res.end('404');
-//     }
-//   } );
-//   // console.log(req);
-//   // console.log(res);
-//   // res.end("Hello from server");
+// const app = express();
+
+// app.get('/' , (req,res)=>{
+//   return res.send('Hello from homepage');
 // });
 
-// myServer.listen(8000 , ()=> console.log('Server Started!'));
+// app.get('/about' , (req,res)=>{
+//   return res.send('Hello from About' + ' hey ' + req.query.name);
+// });
 
+// app.listen(3000 , console.log("Server Started"))
+// app.post('/' ,(req,res)=>{
+// res.end('Posting done')
+// })
+
+// const myServer = http.createServer(app);
+
+// myServer.listen(3000, ()=>console.log("Server Started"));
+
+const express = require('express');
 const http = require('http');
+const app = express();
 
-const myServer = http.createServer((req , res)=>{
-  // console.log("Server Started");
-  switch(req.url){
-    case '/' : res.end('Homepage')
-    break;
-    case '/about' : res.end('I am Aayush')
-    break;
-    case '/contact' : res.end('Our email address AAyush@aayush.aayush')
-    break;
-    default : res.end('404 page not found')
-  }
-  // res.end("Welcome to my Server");
+
+app.get('/' , (req , res)=>{
+  return res.send('hello from home page');
+})
+
+app.get('/about' , (req,res)=>{
+  return res.send("hello "+ req.query.name);
+})
+
+app.get('/contact' , (req,res)=>{
+  return res.send('hello contact');
+})
+
+app.use((req,res)=>{
+  res.status(404).send('Page Not Found');
 });
 
-myServer.listen(3000 , ()=>console.log("EveryThing is fine!"))
+app.listen(3000,()=>console.log("server started"));
+
+// const myServer = http.createServer(app);
+// myServer.listen(3000 , ()=>console.log("Server Started"));
